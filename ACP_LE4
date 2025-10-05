@@ -1,0 +1,71 @@
+import os
+
+doc_path = os.path.expanduser("~/Documents")
+
+if not os.path.exists(doc_path):
+    os.makedirs(doc_path)
+
+#Main Menu
+while True:
+    print("\n~~ Student Records Menu ~~")
+    print("1. Register Student")
+    print("2. Open Student Record")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    #Student Registration part
+    if choice == "1":
+        print("\n== Student Registration ==")
+        stunum = input("Student No.: ")
+        lastname = input("Last name: ")
+        firstname = input("First name: ")
+        midin = input("Middle Initial: ")
+        program = input("Program: ")
+        age = input("Age: ")
+        gender = input("Gender: ")
+        bday = input("Birthday: ")
+        contact = input("Contact No.: ")
+
+        #Student Info area
+        data = [
+            f"Student No.: {stunum}",
+            f"Full Name: {lastname}, {firstname} {midin}.",
+            f"Program: {program}",
+            f"Age: {age}",
+            f"Gender: {gender}",
+            f"Birthday: {bday}",
+            f"Contact No.: {contact}"
+        ]
+
+        file_path = os.path.join(doc_path, f"{stunum}.txt")
+
+        with open(file_path, "w") as f:
+            for line in data:
+                f.write(line + "\n")
+
+        print(f"\nStudent record saved successfully as '{stunum}.txt' in Documents folder.")
+
+    #Opening Student Record Choice
+    elif choice == "2":
+        print("\n== Open Student Record ==")
+        stunum = input("Enter Student No.: ")
+        file_path = os.path.join(doc_path, f"{stunum}.txt")
+
+        try:
+            with open(file_path, "r") as f:
+                print("\n~~ Student Information ~~")
+                for line in f:
+                    print(line.strip())
+                print("===========================")
+        except FileNotFoundError:
+            print("Student record not found.")
+
+    #Exit program
+    elif choice == "3":
+        print("\nGoodbye! Thank you for using the Student Records System.")
+        break
+
+    #Invalid choice area
+    else:
+        print("Invalid choice. Please enter 1, 2, or 3.")
